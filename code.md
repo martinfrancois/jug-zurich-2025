@@ -118,7 +118,7 @@ String delimiter = ", ";
 StringBuilder sb = new StringBuilder();
 boolean isFirst = true;
 for (Product product : products) {
-    String category = product.getCategories();
+    String category = product.getCategory();
     if (!isFirst) {
         sb.append(delimiter);
     } else {
@@ -133,7 +133,7 @@ String result = sb.toString();
 
 ```java
 List<String> names = products.stream()
-    .map(product -> product.getCategories())
+    .map(product -> product.getCategory())
     .collect(Collectors.toList());
 String result = String.join(", ", names); // since Java 8
 ```
@@ -142,7 +142,7 @@ String result = String.join(", ", names); // since Java 8
 
 ```java
 String result = products.stream()
-    .map(Product::getCategories)
+    .map(Product::getCategory)
     .collect(Collectors.joining(", "));
 ```
 
@@ -454,7 +454,7 @@ Map<String, List<String>> productsByCategory = products.stream()
 Map<String, Long> mapNameToSales = new HashMap<>();
 for (Order order : orders) {
     for (Item item : order.getItems()) {
-        mapNameToSales.put(item.getName(), mapNameToSales.getOrDefault(item.getName(), 0) + 1);
+        mapNameToSales.put(item.getName(), mapNameToSales.getOrDefault(item.getName(), 0L) + 1L);
     }
 }
 ```
@@ -611,7 +611,7 @@ List<Order> ordersAfterSale = orders.stream()
     .collect(Collectors.toList());
 ```
 
-# Combining comparators
+# groupingBy with summingInt: Total stock per product
 
 ## Basic
 
